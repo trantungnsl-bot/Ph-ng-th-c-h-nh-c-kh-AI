@@ -1,51 +1,41 @@
-# Phòng thực hành cơ khí thông minh – AI Vision
+# AI CƠ KHÍ 10 – Công cụ dạy học tương tác
 
-## Chức năng
-- Camera hoặc tải ảnh sản phẩm lên.
-- Gửi ảnh đến OpenAI Responses API để phân tích hình ảnh.
-- Trả về nhận diện, cấu tạo quan sát được, vật liệu dự đoán, dụng cụ, quy trình gia công, tiêu chí kiểm tra và an toàn.
+## Tính năng
+- Chụp ảnh bằng camera điện thoại hoặc tải tối đa 4 ảnh.
+- AI Vision phân tích sản phẩm: vật liệu dự đoán, cấu tạo, chức năng, quy trình gia công, dụng cụ, kiểm tra chất lượng và an toàn.
+- Thư viện kiến thức cơ bản.
+- Bài tập sắp xếp quy trình gia công.
+- Trắc nghiệm tương tác, phản hồi và tính điểm.
+- Góc giáo viên: tiến trình 45 phút, tiêu chí đánh giá, xuất CSV.
+- Xuất báo cáo phân tích TXT.
 
 ## Chạy thử trên máy tính
-Yêu cầu Node.js 20+ và một OpenAI API key có quyền sử dụng API.
+Yêu cầu Node.js 18 trở lên.
 
-1. Giải nén thư mục.
-2. Mở terminal tại thư mục dự án.
-3. Cài thư viện:
-   `npm install`
-4. Thiết lập API key (không ghi key vào mã nguồn):
-   - Windows PowerShell: `$env:OPENAI_API_KEY="YOUR_API_KEY"`
-   - macOS/Linux: `export OPENAI_API_KEY="YOUR_API_KEY"`
-5. Chạy:
-   `npm start`
-6. Mở `http://localhost:3000`.
+```bash
+npm install
+```
 
-## Cấu hình
-- `OPENAI_API_KEY`: bắt buộc, chỉ đặt ở máy chủ.
-- `OPENAI_VISION_MODEL`: tùy chọn, mặc định `gpt-4.1`.
+Thiết lập biến môi trường `OPENAI_API_KEY` (không ghi khóa vào mã nguồn), sau đó:
 
-## Triển khai
-Đưa toàn bộ dự án lên máy chủ Node.js có HTTPS. Thiết lập `OPENAI_API_KEY` trong phần biến môi trường/secret của máy chủ. Không đưa API key vào HTML, JavaScript phía trình duyệt, tệp tải xuống hoặc kho mã công khai.
+```bash
+npm start
+```
 
-## Lưu ý
-- Bản này đã có đường kết nối API thật, nhưng chỉ hoạt động khi cài dependencies, cấu hình API key và chạy backend.
-- Phân tích ảnh là gợi ý, có thể sai; cần giáo viên xác minh vật liệu, kích thước, bản vẽ và quy trình.
-- Camera cần HTTPS khi triển khai công khai; localhost được trình duyệt cho phép trong môi trường phát triển.
+Mở `http://localhost:3000`.
 
+## Triển khai Render
+1. Đưa toàn bộ thư mục dự án lên GitHub.
+2. Trên Render, tạo **New → Web Service**, kết nối repository.
+3. Build Command: `npm install`
+4. Start Command: `npm start`
+5. Trong Environment, thêm:
+   - `OPENAI_API_KEY` = API key của giáo viên/quản trị viên
+   - `OPENAI_MODEL` = `gpt-4.1-mini` (có thể để trống để dùng mặc định)
+6. Deploy. Dùng URL HTTPS Render trên điện thoại để camera hoạt động.
 
-## Đưa website lên Internet bằng Render
-
-Gói đã có `render.yaml` để Render nhận cấu hình dịch vụ Node.js.
-
-1. Tạo tài khoản Render và GitHub.
-2. Giải nén ZIP, đưa toàn bộ nội dung thư mục dự án lên một GitHub repository riêng tư.
-3. Trong Render, chọn **New → Blueprint** và kết nối repository đó.
-4. Render đọc `render.yaml`; xác nhận tạo Web Service.
-5. Khi Render yêu cầu biến môi trường, nhập `OPENAI_API_KEY` trực tiếp trong phần Environment của dịch vụ. Không gửi key qua chat và không commit key vào GitHub.
-6. Chờ quá trình deploy hoàn tất, mở URL `https://...onrender.com` do Render cấp.
-7. Mở bằng điện thoại, cho phép quyền camera và thử quét ảnh.
-
-Lưu ý:
-- Gói hiện tại đã chuẩn bị cấu hình triển khai, nhưng chưa được xuất bản lên Internet vì cần người dùng đăng nhập và cấp quyền cho tài khoản GitHub/Render cũng như tự nhập API key.
-- Gói miễn phí của nền tảng hosting có thể ngủ khi không sử dụng và có giới hạn tài nguyên; thời gian khởi động lại có thể chậm.
-- Chi phí API AI được tính riêng theo tài khoản OpenAI API. ChatGPT subscription không tự động bao gồm chi phí API.
-- Nên dùng repository riêng tư, giới hạn quyền truy cập và theo dõi mức sử dụng API.
+## Bảo mật và giới hạn
+- API key chỉ đặt ở biến môi trường máy chủ; tuyệt đối không đặt trong `public/index.html` hoặc GitHub.
+- Bản này chưa có tài khoản, lớp học trực tuyến, đồng bộ dữ liệu giữa thiết bị hoặc cơ sở dữ liệu tập trung. Điểm và nhật ký hiện lưu trong trình duyệt đang sử dụng.
+- AI chỉ suy luận vật liệu từ ảnh; không thể xác định chắc chắn mác vật liệu/thành phần hóa học chỉ qua hình ảnh. Giáo viên và học sinh phải kiểm chứng bằng quan sát, hồ sơ vật liệu hoặc phép thử phù hợp.
+- Chỉ thực hành máy móc dưới sự hướng dẫn và giám sát của giáo viên.

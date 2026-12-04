@@ -1,53 +1,106 @@
-import express from "express";
-import OpenAI from "openai";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
+const express = require("express");
+const path = require("path");
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
-const port = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3000;
 
-app.use(express.json({ limit: "12mb" }));
+app.use(express.json({ limit: "18mb" }));
 app.use(express.static(path.join(__dirname, "public")));
 
-const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+app.get("/api/health", (_req, res) => {
+  res.json({ ok: true, aiConfigured: Boolean(process.env.OPENAI_API_KEY) });
+});
 
 app.post("/api/analyze", async (req, res) => {
   try {
-    const { image } = req.body ?? {};
-    if (typeof image !== "string" || !/^data:image\/(png|jpe?g|webp);base64,/.test(image)) {
-      return res.status(400).json({ error: "Ảnh không hợp lệ. Hãy tải PNG, JPG hoặc WEBP." });
+    const apiKey = process.env.OPENAI_API_KEY;
+    if (!apiKey) {
+      return res.status(503).json({
+        error: "Máy chủ chưa được cấu hình OPENAI_API_KEY. Giáo viên cần thêm API key trong phần Environment của máy chủ."
+      });
     }
 
-    const response = await client.responses.create({
-      model: process.env.OPENAI_VISION_MODEL || "gpt-4.1",
-      input: [{
-        role: "user",
-        content: [
-          {
-            type: "input_text",
-            text: `Bạn là trợ lý giáo dục Công nghệ cơ khí cho học sinh THPT tại Việt Nam.
-Hãy quan sát ảnh sản phẩm và trả lời bằng tiếng Việt theo các mục:
-1. Nhận diện: tên/nhóm sản phẩm; nêu mức độ chắc chắn và các dấu hiệu nhìn thấy.
-2. Mô tả cấu tạo: chỉ nêu chi tiết quan sát được; phân biệt rõ phần suy đoán.
-3. Vật liệu: chỉ đưa ra khả năng dự đoán từ ảnh, không khẳng định chắc chắn nếu không thể xác minh.
-4. Công dụng và nguyên lý hoạt động dự kiến.
-5. Dụng cụ, vật liệu cần chuẩn bị cho mô hình học tập.
-6. Quy trình gia công đề xuất: chia thành các nguyên công tuần tự, nêu mục đích mỗi bước.
-7. Điểm cần đo/kiểm tra chất lượng.
-8. Lưu ý an toàn lao động.
-Nếu ảnh không phải sản phẩm cơ khí hoặc quá mờ, hãy nói rõ và yêu cầu chụp lại. Không tự bịa kích thước, dung sai, mác vật liệu hoặc thông số máy. Không hướng dẫn học sinh tự vận hành máy nguy hiểm; yêu cầu giáo viên giám sát. Đây là gợi ý học tập, không thay thế bản vẽ và xác nhận của giáo viên.`
-          },
-          { type: "input_image", image_url: image, detail: "high" }
+    const { images, productName, gradeLevel, groupName } = req.body || {};
+    if (!Array.isArray(images) || images.length === 0) {
+      return res.status(400).json({ error: "Vui lòng gửi ít nhất một ảnh sản phẩm." });
+    }
+    if (images.length > 4) {
+      return res.status(400).json({ error: "Mỗi lượt chỉ phân tích tối đa 4 ảnh." });
+    }
+    for (const image of images) {
+      if (typeof image !== "string" || !/^data:image\/(jpeg|png|webp);base64,/.test(image)) {
+        return res.status(400).json({ error: "Định dạng ảnh không hợp lệ. Hãy dùng JPG, PNG hoặc WEBP." });
+      }
+    }
+
+    const prompt = `Bạn là trợ giảng Công nghệ công nghiệp lớp 10, chuyên về cơ khí. Phân tích sản phẩm học sinh chụp.
+Tên học sinh khai báo: ${productName || "Chưa xác định"}.
+Nhóm: ${groupName || "Chưa ghi"}.
+Đối tượng: ${gradeLevel || "Học sinh lớp 10"}.
+
+Trả về DUY NHẤT JSON hợp lệ theo cấu trúc:
+{
+ "productName":"...",
+ "purpose":"...",
+ "visualObservations":["..."],
+ "material":{"likely":"...","reasons":["..."],"verification":"..."},
+ "components":[{"name":"...","function":"...","observation":"..."}],
+ "process":[{"step":1,"name":"...","description":"...","tools":["..."],"safety":"..."}],
+ "qualityChecks":["..."],
+ "safetyNotes":["..."],
+ "uncertainties":["..."],
+ "conclusion":"..."
+}
+Yêu cầu:
+- Không khẳng định chắc chắn mác thép, hợp kim, thành phần hoặc kích thước chỉ từ ảnh.
+- Chỉ đề xuất các công đoạn phù hợp với sản phẩm; phân biệt quan sát được và suy luận.
+- Quy trình có trình tự hợp lý: chọn vật liệu/phôi, đo-vạch dấu, cắt, tạo hình/uốn, khoan/đột nếu cần, liên kết nếu cần, làm sạch ba via, xử lý bề mặt, lắp ráp và kiểm tra.
+- Không bắt buộc phải có tất cả công đoạn trên; bỏ công đoạn không phù hợp.
+- Dùng từ ngữ dễ hiểu với học sinh lớp 10.
+- Nêu rõ các điểm cần kiểm chứng thực tế và an toàn khi thao tác máy.
+- Nếu ảnh không đủ rõ, ghi vào uncertainties.`;
+
+    const content = [{ type: "text", text: prompt }];
+    for (const dataUrl of images) {
+      content.push({ type: "image_url", image_url: { url: dataUrl, detail: "high" } });
+    }
+
+    const response = await fetch("https://api.openai.com/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${apiKey}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        model: process.env.OPENAI_MODEL || "gpt-4.1-mini",
+        temperature: 0.2,
+        response_format: { type: "json_object" },
+        messages: [
+          { role: "system", content: "Bạn phân tích sản phẩm cơ khí cho mục đích giáo dục. Trả về JSON hợp lệ, trung thực về giới hạn nhận diện ảnh." },
+          { role: "user", content }
         ]
-      }]
+      })
     });
 
-    return res.json({ analysis: response.output_text || "Không đọc được kết quả từ mô hình." });
+    const payload = await response.json();
+    if (!response.ok) {
+      return res.status(response.status).json({
+        error: payload.error?.message || "Dịch vụ AI chưa phản hồi thành công."
+      });
+    }
+    const raw = payload.choices?.[0]?.message?.content;
+    if (!raw) return res.status(502).json({ error: "AI không trả về kết quả." });
+    let analysis;
+    try { analysis = JSON.parse(raw); }
+    catch { return res.status(502).json({ error: "Kết quả AI không đúng định dạng. Vui lòng thử lại." }); }
+
+    res.json({ analysis, model: process.env.OPENAI_MODEL || "gpt-4.1-mini" });
   } catch (error) {
-    console.error("Vision API error:", error?.message || error);
-    return res.status(500).json({ error: "Máy chủ chưa phân tích được ảnh. Kiểm tra API key, hạn mức và cấu hình mô hình." });
+    console.error(error);
+    res.status(500).json({ error: "Có lỗi máy chủ khi phân tích ảnh. Vui lòng thử lại." });
   }
 });
 
-app.listen(port, () => console.log(`Mechanical AI Vision running at http://localhost:${port}`));
+app.get("*", (_req, res) => res.sendFile(path.join(__dirname, "public", "index.html")));
+
+app.listen(PORT, () => console.log(`AI Co Khi 10 is running on port ${PORT}`));

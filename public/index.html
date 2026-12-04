@@ -1,197 +1,131 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Phòng thực hành cơ khí thông minh</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#143d32"><title>AI Cơ Khí 10 | Học tập tương tác</title>
 <style>
-:root{--navy:#10243b;--blue:#1769aa;--cyan:#12a8c7;--bg:#f3f6fa;--ink:#1c2b3a;--muted:#617286;--line:#dce5ee;--green:#16834a}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:linear-gradient(115deg,#10243b,#1769aa);color:white;padding:24px max(18px,calc((100% - 1120px)/2))}
-header .eyebrow{font-size:12px;letter-spacing:1.8px;color:#a9dff2;font-weight:bold}
-header h1{margin:8px 0;font-size:clamp(25px,4vw,38px)}header p{margin:0;color:#d9e9f5;max-width:720px;line-height:1.5}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
-nav a{color:white;text-decoration:none;border:1px solid #ffffff55;padding:9px 13px;border-radius:20px;font-size:13px}
-main{max-width:1120px;margin:24px auto;padding:0 16px}
-.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:16px}
-.panel,.card{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 4px 18px #17324d0a}
-.panel h2,.section-title{margin:0 0 12px;font-size:21px}
-.kicker{font-size:12px;color:var(--blue);font-weight:bold;letter-spacing:1px}
-.lead{color:var(--muted);line-height:1.55}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
-.step{background:#f5f9fd;border:1px solid var(--line);padding:12px;border-radius:12px}
-.step b{display:block;color:var(--blue);margin-bottom:5px}.step span{font-size:13px;color:var(--muted)}
-.section{margin-top:22px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:12px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-button,.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--blue);color:white;font-weight:bold;cursor:pointer}
-button.secondary{background:#eaf2f9;color:var(--blue)}button.green{background:var(--green)}
-button:disabled{opacity:.5;cursor:not-allowed}
-.scanner{background:#0d1c2d;color:white;border-radius:14px;padding:14px}
-.camera{position:relative;background:#172e47;border:1px solid #35516d;border-radius:12px;min-height:245px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.camera video,.camera canvas{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
-.camera .placeholder{text-align:center;color:#c7d7e7;padding:20px;z-index:1}
-.camera .frame{position:absolute;inset:13% 18%;border:2px dashed #5dd8ee;border-radius:12px;pointer-events:none;z-index:2}
-.camera .frame:before,.camera .frame:after{content:"";position:absolute;width:20px;height:20px;border-color:#5dd8ee;border-style:solid}
-.camera .frame:before{top:-2px;left:-2px;border-width:3px 0 0 3px}.camera .frame:after{bottom:-2px;right:-2px;border-width:0 3px 3px 0}
-.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-input[type=file]{display:none}.status{font-size:12px;color:#b8d0e3;margin-top:9px}
-.result{display:none;background:#f1f8ff;border:1px solid #cfe2f5;padding:14px;border-radius:12px;margin-top:12px;color:#1c2b3a}
-.result h3{margin:0 0 8px}.result ul{margin:8px 0;padding-left:20px;line-height:1.7}
-.tag{display:inline-block;background:#e6f4ec;color:#176b3d;border-radius:20px;padding:5px 9px;font-size:12px;font-weight:bold}
-.process{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.process article{border:1px solid var(--line);border-radius:12px;padding:13px}
-.process strong{display:block;margin:6px 0}.process p{font-size:13px;color:var(--muted);line-height:1.5;margin:0}
-.video-box{background:#101d2e;color:white;border-radius:12px;padding:20px;text-align:center}
-.video-box .play{font-size:42px;color:#7ad8ee}
-.note{font-size:12px;color:var(--muted);line-height:1.5}
-.checklist label{display:flex;gap:9px;padding:9px 0;border-bottom:1px solid var(--line);line-height:1.4}
-footer{text-align:center;padding:28px;color:var(--muted);font-size:12px}
-@media(max-width:760px){.hero,.grid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}.process{grid-template-columns:1fr 1fr}.section-head{align-items:start;flex-direction:column}}
-@media(max-width:430px){.process{grid-template-columns:1fr}}
-</style>
-</head>
+:root{--g:#143d32;--g2:#246b55;--gold:#edbd62;--bg:#f2f6f3;--ink:#172721;--muted:#65756d;--line:#dce6df;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(125deg,#10382f,#286b54);color:white;padding:22px max(16px,calc((100vw - 1050px)/2));}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:13px;background:#ffffff1c;display:grid;place-items:center;font-size:24px}
+header h1{font-size:22px;margin:0}header p{margin:3px 0 0;color:#d8e8df;font-size:13px}
+nav{display:flex;gap:7px;overflow:auto;padding:12px max(12px,calc((100vw - 1050px)/2));background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav button{white-space:nowrap;border:0;background:#eef4f0;color:#345447;padding:10px 13px;border-radius:10px;font-weight:700;cursor:pointer}
+nav button.active{background:var(--g);color:white}
+main{max-width:1050px;margin:18px auto;padding:0 14px 45px}.tab{display:none}.tab.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:0 4px 18px #183e2e08;margin-bottom:14px}
+.card h2{font-size:18px;margin:0 0 12px}.card h3{font-size:15px;margin:16px 0 7px}
+.hero{background:#e6f0ea;border-radius:17px;padding:18px;margin-bottom:14px}.hero h2{margin:0 0 6px}.muted,.help{color:var(--muted);font-size:13px;line-height:1.5}
+.btn{border:0;border-radius:11px;padding:12px 14px;background:var(--g);color:white;font-weight:750;cursor:pointer;font-size:14px}.btn.gold{background:var(--gold);color:#332817}.btn.soft{background:#eaf2ed;color:var(--g)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row .btn{flex:0 0 auto}
+input[type=text],select,textarea{width:100%;border:1px solid #d4e0d8;border-radius:10px;padding:11px;font:inherit;background:white}
+label{display:block;font-weight:700;font-size:13px;margin:11px 0 5px}
+input[type=file]{display:none}.preview{display:flex;gap:8px;overflow:auto;margin-top:12px}.preview img{height:120px;width:120px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.stat{background:#f0f5f1;border-radius:13px;padding:13px}.stat b{display:block;font-size:22px;color:var(--g)}.stat span{font-size:12px;color:var(--muted)}
+.resultbox{background:#f7faf8;border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0}.resultbox p{margin:5px 0;line-height:1.5;font-size:14px}.resultbox ul{margin:6px 0;padding-left:20px;font-size:14px;line-height:1.6}
+.step{border-left:4px solid var(--g2);padding:9px 12px;margin:9px 0;background:#f5f8f6;border-radius:0 10px 10px 0}.step b{color:var(--g)}
+.question{padding:13px;border:1px solid var(--line);border-radius:12px;margin:10px 0}.question p{font-weight:700;margin:0 0 9px}.option{display:block;padding:8px 9px;border-radius:8px;margin:5px 0;background:#f4f7f5;cursor:pointer;font-size:14px}.option input{margin-right:7px}
+.tag{display:inline-block;background:#e9f2ed;color:#235541;padding:5px 9px;border-radius:20px;font-size:12px;font-weight:700}
+.feedback{font-weight:700;margin-top:10px}.good{color:#167345}.bad{color:#b04b35}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid var(--line);padding:9px;text-align:left;vertical-align:top}th{background:#f1f6f2}
+.sortitem{padding:11px;border:1px solid var(--line);border-radius:10px;margin:7px 0;background:#f7faf8;display:flex;justify-content:space-between;gap:10px;align-items:center}.sortitem button{border:0;background:#e5eee8;border-radius:7px;padding:7px 10px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.row>*{flex:1 1 100%}.row .btn{width:100%}header h1{font-size:20px}}
+</style></head>
 <body>
-<header>
-  <div class="eyebrow">STEM • CÔNG NGHỆ CƠ KHÍ • HỌC TẬP DỰ ÁN</div>
-  <h1>PHÒNG THỰC HÀNH CƠ KHÍ THÔNG MINH</h1>
-  <p>Khám phá quy trình thiết kế, gia công và đánh giá sản phẩm cơ khí. Học sinh chủ động học từng bước, quan sát video và thử nghiệm chức năng quét sản phẩm.</p>
-  <nav><a href="#lo-trinh">Lộ trình</a><a href="#scanner">AI Scanner</a><a href="#quy-trinh">Quy trình gia công</a><a href="#danh-gia">Đánh giá</a></nav>
-</header>
+<header><div class="brand"><div class="logo">⚙️</div><div><h1>AI CƠ KHÍ 10</h1><p>Hệ thống học tập tương tác • Công nghệ công nghiệp</p></div></div></header>
+<nav>
+<button class="active" data-tab="home">Tổng quan</button><button data-tab="vision">AI Vision</button><button data-tab="learn">Khám phá kiến thức</button><button data-tab="practice">Thực hành</button><button data-tab="teacher">Góc giáo viên</button>
+</nav>
 <main>
-  <div class="hero" id="lo-trinh">
-    <section class="panel">
-      <div class="kicker">SẢN PHẨM MẪU</div>
-      <h2>Giá đỡ điện thoại bằng kim loại</h2>
-      <p class="lead">Dự án thực hành giúp học sinh vận dụng kỹ năng đo, vạch dấu, cắt, dũa, uốn và hoàn thiện sản phẩm. Có thể điều chỉnh kích thước theo bản vẽ và vật liệu thực tế.</p>
-      <div class="steps">
-        <div class="step"><b>01 • Thiết kế</b><span>Phác thảo và xác định kích thước</span></div>
-        <div class="step"><b>02 • Chuẩn bị</b><span>Chọn phôi, dụng cụ và bảo hộ</span></div>
-        <div class="step"><b>03 • Gia công</b><span>Đo, cắt, dũa, uốn, lắp</span></div>
-        <div class="step"><b>04 • Kiểm tra</b><span>Thử độ ổn định và hoàn thiện</span></div>
-      </div>
-    </section>
-    <aside class="panel">
-      <div class="kicker">MỤC TIÊU HỌC TẬP</div>
-      <h2>Sau bài học, em có thể</h2>
-      <ul class="lead" style="padding-left:20px">
-        <li>Đọc bản vẽ và xác định kích thước.</li>
-        <li>Lựa chọn vật liệu, dụng cụ phù hợp.</li>
-        <li>Lập trình tự nguyên công cơ bản.</li>
-        <li>Thực hiện và tự đánh giá sản phẩm.</li>
-      </ul>
-      <span class="tag">Học qua thực hành</span>
-    </aside>
-  </div>
+<section id="home" class="tab active">
+<div class="hero"><span class="tag">CHỦ ĐỀ: SẢN PHẨM CƠ KHÍ</span><h2>Học bằng quan sát – Khám phá bằng AI</h2><p class="muted">Học sinh chụp ảnh một sản phẩm cơ khí, phân tích vật liệu và cấu tạo, xây dựng quy trình gia công, sau đó luyện tập và tự đánh giá.</p><button class="btn" onclick="showTab('vision')">Bắt đầu khám phá →</button></div>
+<div class="grid">
+<div class="stat"><b id="statAnalyses">0</b><span>Lượt phân tích trên thiết bị này</span></div><div class="stat"><b id="statScores">0</b><span>Bài luyện tập đã hoàn thành</span></div>
+</div>
+<div class="card"><h2>🎯 Mục tiêu bài học</h2><ul class="muted"><li>Nhận biết một số vật liệu cơ khí thông dụng.</li><li>Phân tích cấu tạo và chức năng các bộ phận sản phẩm.</li><li>Mô tả trình tự gia công phù hợp.</li><li>Thực hiện an toàn và kiểm chứng thông tin AI.</li></ul></div>
+<div class="card"><h2>🧭 Lộ trình học tập</h2><div class="grid"><div class="resultbox"><b>1. Quan sát</b><p class="muted">Chụp ảnh sản phẩm thực tế.</p></div><div class="resultbox"><b>2. Phân tích</b><p class="muted">AI gợi ý vật liệu, cấu tạo.</p></div><div class="resultbox"><b>3. Thực hành</b><p class="muted">Sắp xếp quy trình gia công.</p></div><div class="resultbox"><b>4. Đánh giá</b><p class="muted">Làm bài kiểm tra và báo cáo.</p></div></div></div>
+</section>
 
-  <section class="section panel" id="scanner">
-    <div class="section-head">
-      <div><div class="kicker">NHẬN DIỆN HÌNH ẢNH</div><h2 class="section-title">AI Scanner – Quét sản phẩm cơ khí</h2></div>
-      <span class="tag">Bản thử nghiệm giao diện</span>
-    </div>
-    <p class="lead">Cho phép camera xem trực tiếp hoặc tải ảnh sản phẩm lên. Ảnh sẽ được gửi đến máy chủ của website để AI Vision phân tích. Máy chủ giữ kín API key; kết quả là gợi ý học tập và cần giáo viên kiểm tra trước khi gia công.</p>
-    <div class="scanner">
-      <div class="camera" id="cameraArea">
-        <div class="placeholder" id="cameraPlaceholder"><div style="font-size:42px">⌗</div><b>Đặt sản phẩm vào vùng quét</b><div style="font-size:12px;margin-top:7px">Bật camera hoặc tải ảnh từ thiết bị</div></div>
-        <video id="video" autoplay playsinline muted hidden></video>
-        <img id="preview" alt="Ảnh sản phẩm tải lên" hidden style="position:absolute;max-width:100%;max-height:100%;object-fit:contain">
-        <div class="frame"></div>
-      </div>
-      <div class="controls">
-        <button class="green" id="startCamera">Bật camera</button>
-        <button class="secondary" id="capture" disabled>Chụp ảnh</button>
-        <label class="btn secondary" for="upload" style="display:inline-flex;align-items:center">Tải ảnh lên</label><input id="upload" type="file" accept="image/*">
-        <button id="analyze">AI phân tích ảnh</button>
-      </div>
-      <div class="status" id="cameraStatus">Trạng thái: Chưa bật camera. Trình duyệt cần được cấp quyền camera và website chạy qua HTTPS hoặc localhost.</div>
-      <canvas id="snapshot" hidden></canvas>
-    </div>
-    <div class="result" id="result"><h3>📋 Kết quả AI Vision</h3><div id="aiOutput" style="white-space:pre-wrap;line-height:1.65"></div><p class="note"><b>Lưu ý an toàn:</b> AI có thể nhận diện sai vật liệu, kích thước hoặc cấu tạo. Giáo viên phải xác minh bản vẽ, quy trình và điều kiện an toàn trước khi thực hành.</p></div>
-  </section>
+<section id="vision" class="tab">
+<div class="card"><h2>📷 1. Chụp ảnh / tải ảnh sản phẩm</h2><p class="help">Chụp tối đa 4 ảnh: toàn cảnh, mặt bên, mặt đáy và chi tiết mối ghép. Trên điện thoại, nút camera sẽ mở camera sau nếu trình duyệt hỗ trợ.</p>
+<div class="row"><label class="btn" for="camera" style="text-align:center;margin:0">📸 Chụp ảnh</label><label class="btn soft" for="gallery" style="text-align:center;margin:0">🖼 Chọn ảnh</label></div>
+<input id="camera" type="file" accept="image/*" capture="environment"><input id="gallery" type="file" accept="image/*" multiple><div id="previews" class="preview"></div>
+<label>Tên sản phẩm (không bắt buộc)</label><input id="productName" type="text" placeholder="Ví dụ: Giá đỡ điện thoại kim loại">
+<div class="grid"><div><label>Tên nhóm</label><input id="groupName" type="text" placeholder="Nhóm 1"></div><div><label>Lớp</label><input id="className" type="text" placeholder="10A..."></div></div>
+<p class="help">Ảnh được gửi đến máy chủ của lớp để phân tích bằng AI. Không chụp mặt người, giấy tờ cá nhân hoặc thông tin riêng tư.</p>
+<button id="analyze" class="btn gold" disabled>✨ PHÂN TÍCH SẢN PHẨM BẰNG AI</button><span id="aiStatus" class="help" aria-live="polite"></span>
+</div>
+<div id="analysisOutput" class="card" style="display:none"><h2>🔍 2. Báo cáo phân tích</h2><div id="analysisContent"></div><div class="row"><button class="btn soft" id="copyReport">Sao chép báo cáo</button><button class="btn" id="downloadReport">Tải báo cáo TXT</button></div></div>
+</section>
 
-  <section class="section panel" id="quy-trinh">
-    <div class="kicker">HƯỚNG DẪN THỰC HÀNH</div><h2 class="section-title">Quy trình gia công đề xuất</h2>
-    <div class="process">
-      <article><div class="kicker">NGUYÊN CÔNG 01</div><strong>Đọc bản vẽ – chuẩn bị</strong><p>Xác định hình dạng, kích thước, dung sai cần thiết; chuẩn bị phôi, thước, ê-tô, cưa và dũa.</p></article>
-      <article><div class="kicker">NGUYÊN CÔNG 02</div><strong>Đo và vạch dấu</strong><p>Đo phôi, vạch đường cắt và đường uốn theo bản vẽ. Kiểm tra lại trước khi cắt.</p></article>
-      <article><div class="kicker">NGUYÊN CÔNG 03</div><strong>Cắt phôi – sửa cạnh</strong><p>Kẹp phôi chắc chắn, cắt đúng đường dấu; dũa ba via và làm nhẵn cạnh.</p></article>
-      <article><div class="kicker">NGUYÊN CÔNG 04</div><strong>Uốn tạo hình</strong><p>Dùng đồ gá hoặc dưỡng uốn phù hợp để tạo phần tựa và gờ chặn, tránh làm nứt hoặc biến dạng phôi.</p></article>
-      <article><div class="kicker">NGUYÊN CÔNG 05</div><strong>Làm nhẵn – hoàn thiện</strong><p>Kiểm tra cạnh sắc, làm sạch bề mặt và xử lý hoàn thiện theo yêu cầu của giáo viên.</p></article>
-      <article><div class="kicker">NGUYÊN CÔNG 06</div><strong>Kiểm tra sản phẩm</strong><p>Đặt điện thoại thử, kiểm tra độ ổn định, góc nhìn, kích thước và độ chắc chắn.</p></article>
-    </div>
-  </section>
+<section id="learn" class="tab">
+<div class="card"><h2>📚 Khám phá kiến thức</h2><p class="help">Một số kiến thức nền tảng để học sinh đối chiếu với kết quả AI.</p>
+<h3>1. Vật liệu thường gặp</h3><table><tr><th>Vật liệu</th><th>Đặc điểm</th><th>Ứng dụng gợi ý</th></tr><tr><td>Thép</td><td>Bền, cứng; có thể bị ăn mòn nếu không bảo vệ</td><td>Khung, giá đỡ, chi tiết chịu lực</td></tr><tr><td>Nhôm và hợp kim nhôm</td><td>Nhẹ, dễ tạo hình, chống ăn mòn tương đối tốt</td><td>Vỏ, khung nhẹ, giá đỡ</td></tr><tr><td>Inox</td><td>Chống ăn mòn tốt, bề mặt sáng</td><td>Đồ gia dụng, chi tiết cần chống gỉ</td></tr></table>
+<h3>2. Một số phương pháp gia công</h3><div class="grid"><div class="resultbox"><b>Cắt phôi</b><p class="muted">Tách vật liệu theo kích thước yêu cầu.</p></div><div class="resultbox"><b>Uốn</b><p class="muted">Làm biến dạng phôi tạo góc hoặc đường cong.</p></div><div class="resultbox"><b>Khoan</b><p class="muted">Tạo lỗ trên chi tiết.</p></div><div class="resultbox"><b>Mài / làm sạch</b><p class="muted">Loại bỏ ba via, làm nhẵn bề mặt.</p></div><div class="resultbox"><b>Hàn / liên kết</b><p class="muted">Ghép các chi tiết khi thiết kế yêu cầu.</p></div><div class="resultbox"><b>Lắp ráp</b><p class="muted">Kết hợp các bộ phận thành sản phẩm.</p></div></div>
+<h3>3. Nguyên tắc an toàn</h3><ul class="muted"><li>Đeo kính, giày và phương tiện bảo hộ phù hợp.</li><li>Kẹp chặt phôi; không chạm vào bộ phận đang chuyển động.</li><li>Chỉ vận hành máy khi được hướng dẫn và giám sát.</li><li>Ngắt nguồn trước khi điều chỉnh hoặc thay dụng cụ.</li></ul></div>
+</section>
 
-  <section class="section grid">
-    <div class="panel">
-      <div class="kicker">VIDEO HƯỚNG DẪN</div><h2 class="section-title">Quan sát thao tác gia công</h2>
-      <div class="video-box"><div class="play">▶</div><b>Khu vực video bài học</b><p class="note" style="color:#c4d5e5">Chèn video do giáo viên cung cấp hoặc video hướng dẫn đã được kiểm duyệt tại đây.</p></div>
-      <p class="note">Khu vực video mẫu đang chờ giáo viên thêm video thao tác thực tế của trường.</p>
-    </div>
-    <div class="panel checklist" id="danh-gia">
-      <div class="kicker">THEO DÕI TIẾN ĐỘ</div><h2 class="section-title">Checklist thực hành</h2>
-      <label><input type="checkbox"> Em đã đọc và hiểu bản vẽ.</label>
-      <label><input type="checkbox"> Em đã chuẩn bị vật liệu và dụng cụ.</label>
-      <label><input type="checkbox"> Em đã đo, vạch dấu và kiểm tra kích thước.</label>
-      <label><input type="checkbox"> Em đã gia công và làm nhẵn cạnh.</label>
-      <label><input type="checkbox"> Em đã kiểm tra độ ổn định của sản phẩm.</label>
-      <label><input type="checkbox"> Em đã chụp ảnh và hoàn thành báo cáo.</label>
-    </div>
-  </section>
-  <section class="section panel">
-    <div class="kicker">AN TOÀN LAO ĐỘNG</div><h2 class="section-title">Trước khi bắt đầu</h2>
-    <p class="lead">Đeo kính bảo hộ và trang bị phù hợp; kẹp chặt phôi; kiểm tra dụng cụ; giữ khu vực làm việc gọn gàng. Chỉ sử dụng máy cắt, máy khoan hoặc thiết bị điện khi có giáo viên hướng dẫn và giám sát. Không dùng tay gạt phoi, không chạm vào cạnh sắc.</p>
-  </section>
+<section id="practice" class="tab">
+<div class="card"><h2>🧩 Thực hành 1 – Sắp xếp quy trình gia công</h2><p class="help">Dùng nút lên/xuống để sắp xếp các công đoạn theo trình tự hợp lý cho một giá đỡ điện thoại kim loại dạng tấm đơn giản.</p><div id="sortList"></div><button class="btn" id="checkSort">Kiểm tra thứ tự</button><div id="sortFeedback" class="feedback"></div></div>
+<div class="card"><h2>📝 Thực hành 2 – Trắc nghiệm nhanh</h2><div id="quiz"></div><button class="btn gold" id="submitQuiz">Nộp bài và xem điểm</button><div id="quizFeedback" class="feedback"></div></div>
+<div class="card"><h2>💡 Thử thách tư duy</h2><p>Vì sao không nên kết luận chắc chắn sản phẩm làm bằng nhôm chỉ dựa vào một bức ảnh?</p><textarea id="reflection" rows="3" placeholder="Viết câu trả lời của nhóm..."></textarea><button class="btn soft" id="saveReflection" style="margin-top:9px">Lưu câu trả lời</button><span id="reflectionStatus" class="help"></span></div>
+</section>
+
+<section id="teacher" class="tab">
+<div class="card"><h2>👩‍🏫 Góc giáo viên</h2><p class="help">Bảng theo dõi lưu trên trình duyệt hiện tại. Dữ liệu không tự đồng bộ sang thiết bị khác.</p><div class="grid"><div class="stat"><b id="teacherAnalyses">0</b><span>Lượt phân tích</span></div><div class="stat"><b id="teacherQuizzes">0</b><span>Lượt làm trắc nghiệm</span></div></div>
+<h3>Gợi ý tổ chức tiết học 45 phút</h3><table><tr><th>Thời gian</th><th>Hoạt động</th></tr><tr><td>5 phút</td><td>Khởi động, quan sát sản phẩm</td></tr><tr><td>12 phút</td><td>Chụp ảnh và phân tích bằng AI</td></tr><tr><td>13 phút</td><td>Kiểm chứng vật liệu, cấu tạo, quy trình</td></tr><tr><td>10 phút</td><td>Thực hành sắp xếp và trắc nghiệm</td></tr><tr><td>5 phút</td><td>Báo cáo, nhận xét, củng cố</td></tr></table>
+<h3>Tiêu chí đánh giá (10 điểm)</h3><table><tr><th>Tiêu chí</th><th>Điểm</th></tr><tr><td>Ảnh rõ, đủ góc chụp</td><td>1</td></tr><tr><td>Phân tích vật liệu có căn cứ</td><td>2</td></tr><tr><td>Nhận diện cấu tạo và chức năng</td><td>2</td></tr><tr><td>Quy trình gia công hợp lý</td><td>3</td></tr><tr><td>Kiểm chứng AI, an toàn</td><td>1</td></tr><tr><td>Hợp tác và trình bày</td><td>1</td></tr></table>
+<div class="row" style="margin-top:12px"><button class="btn soft" id="exportData">Xuất dữ liệu học tập CSV</button><button class="btn" id="clearData">Xóa dữ liệu trên thiết bị</button></div><div id="teacherStatus" class="help"></div></div>
+</section>
+<footer>AI CƠ KHÍ 10 • Giáo viên cần kiểm chứng nội dung AI trước khi sử dụng làm kết luận kỹ thuật.</footer>
 </main>
-<footer>PHÒNG THỰC HÀNH CƠ KHÍ THÔNG MINH • Tài liệu học tập mẫu dành cho học sinh</footer>
 <script>
-const video=document.getElementById('video'), placeholder=document.getElementById('cameraPlaceholder');
-const preview=document.getElementById('preview'), statusEl=document.getElementById('cameraStatus');
-const capture=document.getElementById('capture'), canvas=document.getElementById('snapshot');
-let stream=null, hasImage=false;
-document.getElementById('startCamera').addEventListener('click',async()=>{
-  try{
-    if(!navigator.mediaDevices?.getUserMedia) throw new Error('Trình duyệt hoặc kết nối hiện tại không hỗ trợ camera. Hãy mở trang bằng HTTPS hoặc localhost.');
-    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
-    video.srcObject=stream;video.hidden=false;preview.hidden=true;placeholder.hidden=true;capture.disabled=false;hasImage=false;
-    statusEl.textContent='Camera đang hoạt động. Đặt sản phẩm trong khung rồi nhấn Chụp ảnh.';
-  }catch(e){statusEl.textContent='Không mở được camera: '+e.message;}
-});
-capture.addEventListener('click',()=>{
-  if(!stream)return;
-  const w=video.videoWidth,h=video.videoHeight;if(!w||!h)return;
-  canvas.width=w;canvas.height=h;canvas.getContext('2d').drawImage(video,0,0,w,h);
-  preview.src=canvas.toDataURL('image/jpeg',.9);preview.hidden=false;video.hidden=true;hasImage=true;
-  statusEl.textContent='Đã chụp ảnh. Nhấn “Phân tích mẫu” để xem quy trình minh họa.';
-});
-document.getElementById('upload').addEventListener('change',e=>{
-  const file=e.target.files?.[0];if(!file)return;
-  if(!file.type.startsWith('image/')){statusEl.textContent='Vui lòng chọn tệp hình ảnh.';return;}
-  if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}
-  preview.src=URL.createObjectURL(file);preview.hidden=false;video.hidden=true;placeholder.hidden=true;capture.disabled=true;hasImage=true;
-  statusEl.textContent='Đã tải ảnh lên: '+file.name+'. Đây là ảnh đầu vào, chưa được AI nhận diện.';
-});
-document.getElementById('analyze').addEventListener('click', async()=>{
-  if(!hasImage){statusEl.textContent='Hãy bật camera và chụp ảnh hoặc tải ảnh sản phẩm lên trước.';return;}
-  const btn=document.getElementById('analyze'), out=document.getElementById('aiOutput'), result=document.getElementById('result');
-  let dataUrl=preview.src;
-  if(!dataUrl.startsWith('data:image/')){
-    const response=await fetch(dataUrl); const blob=await response.blob();
-    dataUrl=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(blob);});
-  }
-  btn.disabled=true;btn.textContent='AI đang phân tích…';statusEl.textContent='Đang gửi ảnh đến AI Vision. Vui lòng chờ.';
-  result.style.display='block';out.textContent='Đang phân tích hình ảnh…';
-  try{
-    const apiResponse=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image:dataUrl})});
-    const payload=await apiResponse.json();
-    if(!apiResponse.ok) throw new Error(payload.error||'Không thể phân tích ảnh.');
-    out.textContent=payload.analysis||'AI không trả về nội dung phân tích.';
-    statusEl.textContent='Đã nhận kết quả từ AI Vision.';
-  }catch(err){
-    out.textContent='Chưa kết nối được AI Vision. '+err.message+'\n\nKiểm tra máy chủ, OPENAI_API_KEY và kết nối mạng.';
-    statusEl.textContent='Phân tích thất bại.';
-  }finally{btn.disabled=false;btn.textContent='AI phân tích ảnh';}
-  result.scrollIntoView({behavior:'smooth',block:'nearest'});
-});
-window.addEventListener('beforeunload',()=>{if(stream)stream.getTracks().forEach(t=>t.stop());});
-</script>
-</body>
-</html>
+const $=id=>document.getElementById(id);let selectedFiles=[],lastReport="",lastAnalysis=null;
+function showTab(id){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function loadImages(files){selectedFiles=[...files].filter(f=>f.type.startsWith('image/')).slice(0,4);$('previews').innerHTML='';selectedFiles.forEach(f=>{const img=document.createElement('img');img.src=URL.createObjectURL(f);$('previews').append(img)});$('analyze').disabled=!selectedFiles.length;$('aiStatus').textContent=selectedFiles.length?`Đã chọn ${selectedFiles.length} ảnh.`:'Chưa có ảnh.';}
+$('camera').onchange=e=>loadImages(e.target.files);$('gallery').onchange=e=>loadImages(e.target.files);
+function toDataURL(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file);});}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderAnalysis(a){
+ let h=`<div class="resultbox"><b>${esc(a.productName||'Sản phẩm chưa xác định')}</b><p>${esc(a.purpose||'')}</p></div>`;
+ h+=`<h3>Đặc điểm quan sát</h3><ul>${(a.visualObservations||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+ h+=`<h3>Vật liệu dự đoán</h3><div class="resultbox"><b>${esc(a.material?.likely||'Chưa xác định')}</b><ul>${(a.material?.reasons||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p><b>Cách kiểm chứng:</b> ${esc(a.material?.verification||'')}</p></div>`;
+ h+='<h3>Cấu tạo và chức năng</h3><table><tr><th>Bộ phận</th><th>Chức năng</th><th>Quan sát</th></tr>'+(a.components||[]).map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.function)}</td><td>${esc(c.observation)}</td></tr>`).join('')+'</table>';
+ h+='<h3>Quy trình gia công đề xuất</h3>'+(a.process||[]).map(s=>`<div class="step"><b>Bước ${esc(s.step)} – ${esc(s.name)}</b><p>${esc(s.description)}</p><p class="muted"><b>Dụng cụ:</b> ${esc((s.tools||[]).join(', '))}</p><p class="muted"><b>An toàn:</b> ${esc(s.safety||'')}</p></div>`).join('');
+ h+='<h3>Kiểm tra chất lượng</h3><ul>'+(a.qualityChecks||[]).map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>';
+ h+='<h3>An toàn lao động</h3><ul>'+(a.safetyNotes||[]).map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>';
+ h+='<h3>Điểm cần kiểm chứng</h3><ul>'+(a.uncertainties||[]).map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>';
+ h+=`<div class="resultbox"><b>Kết luận</b><p>${esc(a.conclusion||'')}</p></div>`;
+ $('analysisContent').innerHTML=h;
+ lastReport=plainText(a);lastAnalysis=a;$('analysisOutput').style.display='block';
+}
+function plainText(a){return `BÁO CÁO PHÂN TÍCH SẢN PHẨM CƠ KHÍ\nTên: ${a.productName||''}\nCông dụng: ${a.purpose||''}\n\nVẬT LIỆU\n${a.material?.likely||''}\n${(a.material?.reasons||[]).join('\n')}\nKiểm chứng: ${a.material?.verification||''}\n\nCẤU TẠO\n${(a.components||[]).map(c=>`${c.name}: ${c.function}`).join('\n')}\n\nQUY TRÌNH GIA CÔNG\n${(a.process||[]).map(s=>`${s.step}. ${s.name}: ${s.description}. Dụng cụ: ${(s.tools||[]).join(', ')}`).join('\n')}\n\nKIỂM TRA\n${(a.qualityChecks||[]).join('\n')}\n\nAN TOÀN\n${(a.safetyNotes||[]).join('\n')}\n\nCẦN KIỂM CHỨNG\n${(a.uncertainties||[]).join('\n')}\n\nKẾT LUẬN\n${a.conclusion||''}`;}
+$('analyze').onclick=async()=>{if(!selectedFiles.length)return;$('analyze').disabled=true;$('aiStatus').textContent='Đang gửi ảnh đến AI, vui lòng chờ...';try{const images=await Promise.all(selectedFiles.map(toDataURL));const r=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({images,productName:$('productName').value,groupName:$('groupName').value,gradeLevel:'Công nghệ công nghiệp lớp 10'})});const d=await r.json();if(!r.ok)throw Error(d.error||'Lỗi phân tích');renderAnalysis(d.analysis);let records=JSON.parse(localStorage.getItem('ai10_analyses')||'[]');records.push({date:new Date().toLocaleString('vi-VN'),group:$('groupName').value,className:$('className').value,product:d.analysis.productName,report:lastReport});localStorage.setItem('ai10_analyses',JSON.stringify(records));$('aiStatus').textContent='Phân tích hoàn tất. Hãy đối chiếu kết quả với sản phẩm thật.';updateStats();$('analysisOutput').scrollIntoView({behavior:'smooth'});}catch(e){$('aiStatus').textContent='Chưa phân tích được: '+e.message;}finally{$('analyze').disabled=false;}};
+$('copyReport').onclick=async()=>{try{await navigator.clipboard.writeText(lastReport);$('aiStatus').textContent='Đã sao chép báo cáo.';}catch(e){$('aiStatus').textContent='Trình duyệt không hỗ trợ sao chép.'}};
+$('downloadReport').onclick=()=>download('bao-cao-co-khi-10.txt',lastReport,'text/plain;charset=utf-8');
+function download(name,content,type){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
+const correct=['Chọn và kiểm tra phôi','Đo, vạch dấu','Cắt phôi','Uốn tạo hình','Mài ba via, hoàn thiện','Kiểm tra sản phẩm'];
+let sortItems=[];
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function drawSort(){ $('sortList').innerHTML='';sortItems.forEach((s,i)=>{const d=document.createElement('div');d.className='sortitem';d.innerHTML=`<span>${i+1}. ${esc(s)}</span><span><button aria-label="Lên" ${i===0?'disabled':''}>↑</button> <button aria-label="Xuống" ${i===sortItems.length-1?'disabled':''}>↓</button></span>`;const bs=d.querySelectorAll('button');bs[0].onclick=()=>{[sortItems[i-1],sortItems[i]]=[sortItems[i],sortItems[i-1]];drawSort()};bs[1].onclick=()=>{[sortItems[i+1],sortItems[i]]=[sortItems[i],sortItems[i+1]];drawSort()};$('sortList').append(d);});}
+sortItems=shuffle(correct);drawSort();
+$('checkSort').onclick=()=>{const n=sortItems.filter((x,i)=>x===correct[i]).length;const score=Math.round(n/correct.length*10);$('sortFeedback').textContent=`Bạn đúng ${n}/${correct.length} vị trí – ${score}/10 điểm.`;$('sortFeedback').className='feedback '+(score>=7?'good':'bad');saveScore('Sắp xếp quy trình',score);};
+const questions=[
+{q:'Vì sao cần chọn vật liệu phù hợp trước khi gia công?',o:['Để sản phẩm có màu đẹp בלבד','Để đáp ứng yêu cầu về độ bền, khối lượng và công dụng','Để không cần kiểm tra sản phẩm'],a:1,e:'Vật liệu ảnh hưởng trực tiếp đến khả năng làm việc và công nghệ chế tạo.'},
+{q:'Công đoạn nào thường dùng để tạo góc trên tấm kim loại?',o:['Uốn','Đo kiểm','Đánh bóng'],a:0,e:'Uốn làm biến dạng phôi để tạo góc hoặc đường cong.'},
+{q:'Có thể xác định chính xác mác hợp kim chỉ bằng ảnh chụp không?',o:['Có, luôn luôn','Không, cần kiểm chứng bằng thông tin hoặc phép thử phù hợp','Chỉ cần nhìn màu sắc'],a:1,e:'Ảnh chỉ giúp dự đoán hình dạng và dấu hiệu bề mặt, không xác định chắc chắn thành phần.'},
+{q:'Khi khoan kim loại, việc nào là an toàn?',o:['Giữ phôi bằng tay','Đeo kính bảo hộ và kẹp chặt phôi','Đeo găng rộng gần mũi khoan đang quay'],a:1,e:'Cần kính bảo hộ và gá kẹp chắc chắn; tránh găng tay rộng gần chi tiết quay.'},
+{q:'Vì sao cần làm sạch ba via sau khi cắt?',o:['Để giảm cạnh sắc và hoàn thiện chi tiết','Để tăng khối lượng','Để thay thế bước kiểm tra'],a:0,e:'Ba via có thể gây đứt tay và ảnh hưởng lắp ghép.'}
+];
+function drawQuiz(){$('quiz').innerHTML=questions.map((q,i)=>`<div class="question"><p>${i+1}. ${q.q}</p>${q.o.map((o,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}">${o}</label>`).join('')}<div id="exp${i}" class="help"></div></div>`).join('');}
+drawQuiz();
+$('submitQuiz').onclick=()=>{let score=0;questions.forEach((q,i)=>{const v=document.querySelector(`input[name="q${i}"]:checked`);const ok=!!v&&Number(v.value)===q.a;if(ok)score++;$('exp'+i).textContent=(ok?'✓ Chính xác. ':'✗ Chưa chính xác. ')+q.e;$('exp'+i).className='help '+(ok?'good':'bad');});const mark=Math.round(score/questions.length*10);$('quizFeedback').textContent=`Kết quả: ${score}/${questions.length} câu đúng – ${mark}/10 điểm.`;$('quizFeedback').className='feedback '+(mark>=7?'good':'bad');saveScore('Trắc nghiệm',mark);};
+$('saveReflection').onclick=()=>{localStorage.setItem('ai10_reflection',$('reflection').value);$('reflectionStatus').textContent='Đã lưu trên thiết bị này.';};
+function saveScore(type,score){let a=JSON.parse(localStorage.getItem('ai10_scores')||'[]');a.push({date:new Date().toLocaleString('vi-VN'),type,score});localStorage.setItem('ai10_scores',JSON.stringify(a));updateStats();}
+function updateStats(){const a=JSON.parse(localStorage.getItem('ai10_analyses')||'[]'),s=JSON.parse(localStorage.getItem('ai10_scores')||'[]');$('statAnalyses').textContent=a.length;$('statScores').textContent=s.length;$('teacherAnalyses').textContent=a.length;$('teacherQuizzes').textContent=s.length;}
+$('exportData').onclick=()=>{const a=JSON.parse(localStorage.getItem('ai10_analyses')||'[]'),s=JSON.parse(localStorage.getItem('ai10_scores')||'[]');let rows=[['Loai','Thoi gian','Nhom/Lop','Noi dung','Diem'],...a.map(x=>['Phan tich',x.date,(x.group||'')+' '+(x.className||''),x.product,'']),...s.map(x=>['Danh gia',x.date,'',x.type,x.score])];download('du-lieu-hoc-tap-ai-co-khi-10.csv','\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\n'),'text/csv;charset=utf-8');};
+$('clearData').onclick=()=>{if(confirm('Xóa toàn bộ dữ liệu học tập đã lưu trên trình duyệt này?')){['ai10_analyses','ai10_scores','ai10_reflection'].forEach(k=>localStorage.removeItem(k));updateStats();$('teacherStatus').textContent='Đã xóa dữ liệu trên thiết bị.';}};
+updateStats();
+</script></body></html>
